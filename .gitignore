@@ -25,3 +25,4 @@ reel6/__pycache__/
 reel6/chk_*.jpg
 reel6/*.wav
 reel6/render.log
+reel6/samples/*.wav

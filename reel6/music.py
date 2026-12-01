@@ -158,7 +158,12 @@ wet = np.stack([irfft(rfft(out[:, c], nfft) * rfft(ir[c], nfft), nfft)[:len(out)
 mix = wet[:int(SR * DUR)] + amb[:int(SR * DUR)] * (np.abs(wet).max() / 0.8)
 fi = int(SR * 0.15); mix[:fi] *= np.linspace(0, 1, fi)[:, None]
 fo = int(SR * 1.1); mix[-fo:] *= (np.linspace(1, 0, fo) ** 1.5)[:, None]
+_k = (np.abs(wet).max() / 0.8) / (np.abs(mix).max() / 0.8)
 mix /= np.abs(mix).max() / 0.8
+_amb = amb[:int(SR * DUR)] * _k                                   # the bell, wind and street on their own, same scale as music.wav
+with wave.open("ambience.wav", "w") as w:
+    w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR)
+    w.writeframes((np.clip(_amb, -1, 1) * 32767).astype(np.int16).tobytes())
 with wave.open("music.wav", "w") as w:
     w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR)
     w.writeframes((mix * 32767).astype(np.int16).tobytes())
