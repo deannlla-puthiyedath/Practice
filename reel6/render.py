@@ -122,7 +122,7 @@ CARDS = [  # (start, end, text, kind)  kind: dark = her worry, voice = the inner
     (42.6, 44.8, "I don’t have the money.", "light"),
     (44.8, 47.0, "I have what it buys.", "light"),
     (47.0, 49.2, "I’m not behind.", "light"),
-    (49.2, 51.4, "I’m already where they’re going.", "light"),
+    (49.2, 51.4, "I’m home.", "light"),
 ]
 CARD_IMG = [make_card(s, k, i * 5 + 3) for i, (_, _, s, k) in enumerate(CARDS)]
 NAME = lib.ransom("Della Antony", NAVY, size=88, seed=21, max_w=900)
