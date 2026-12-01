@@ -132,12 +132,11 @@ def mix_audio():
     mus = read(os.path.join(HERE, "music_final.wav" if os.path.exists(os.path.join(HERE, "music_final.wav")) else "music.wav"))   # stereo, 57.5 s: guitar and cello score, with the bell, wind and street
     mus = np.pad(mus, ((0, 0), (0, max(0, N - mus.shape[1]))))[:, :N]
     I_m, _ = lufs(mus)
-    mus = np.stack([ffa(mus[0], "equalizer=f=2800:t=q:w=0.7:g=-8,equalizer=f=1400:t=q:w=0.8:g=-4,equalizer=f=900:t=q:w=1:g=-3", tail=0.0)[:N], ffa(mus[1], "equalizer=f=2800:t=q:w=0.7:g=-8,equalizer=f=1400:t=q:w=0.8:g=-4,equalizer=f=900:t=q:w=1:g=-3", tail=0.0)[:N]])
-    I_m, _ = lufs(mus)
-    mus = mus * 10 ** ((-18 - I_m) / 20)                      # the score alone: -18 LUFS, two-band ducked under speech
-    # two-band ducking: the body of the violin (below 1 kHz) drops 12 dB under speech, the consonant range (above 1 kHz) drops 28 dB
+    mus = mus * 10 ** ((-18 - I_m) / 20)                      # the score alone: -18 LUFS. Where nobody speaks it is left exactly as scored.
+    # two-band ducking under speech only: the body (below 1 kHz) drops 14 dB, the consonant range (above 1 kHz) drops 28 dB.
+    # The high band is "music minus low band", so the two bands add back to the untouched score when nobody speaks.
     lo = np.stack([ffa(m_, "lowpass=f=1000:poles=2", tail=0.0)[:N] for m_ in mus])
-    hi = np.stack([ffa(m_, "highpass=f=1000:poles=2", tail=0.0)[:N] for m_ in mus])
+    hi = mus - lo
     mus = lo * duck_gain(bus, depth_db=14.0)[None, :] + hi * duck_gain(bus, depth_db=28.0)[None, :]
     out = np.stack([bus + mus[0], bus + mus[1]])
     g = 1.0
