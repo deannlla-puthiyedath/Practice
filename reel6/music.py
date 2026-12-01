@@ -125,7 +125,7 @@ amb_place(bell(523.0), 15.1, 0.2, 0.22); amb_place(bell(523.0, 5.0), 17.6, 0.2, 
 nA = len(amb); tA = np.arange(nA) / SR
 wind = band_noise(nA, 150, 900) * (0.55 + 0.45 * np.sin(2 * np.pi * tA / 6.5) ** 2)
 voices = band_noise(nA, 300, 1600) * (0.5 + 0.5 * np.clip(np.sin(2 * np.pi * tA * 1.7) * np.sin(2 * np.pi * tA * 0.37), 0, 1))
-lvl = 0.05 + 0.22 * np.clip((tA - 21.6) / 0.8, 0, 1) * np.clip((28.6 - tA) / 1.0, 0, 1)
+_u = np.clip((tA - 19.0) / 4.5, 0, 1); lvl = 0.05 + 0.22 * (_u * _u * (3 - 2 * _u)) * np.clip((28.6 - tA) / 1.0, 0, 1)   # the wind eases in from 19 s, full by 23.5 s
 amb[:, 0] += (wind * 0.7 + voices * 0.35) * lvl; amb[:, 1] += (wind * 0.6 + voices * 0.4) * lvl * 0.95
 # D 29 - 42.4: the boxes. Warm, rising cantabile, a small lift at each new set of boxes.
 mel = [(74, 2), (76, 1), (78, 2), (81, 1), (79, 2), (78, 1), (76, 3), (78, 2), (81, 1), (83, 2), (85, 1), (86, 3), (85, 2), (83, 1), (81, 3)]
