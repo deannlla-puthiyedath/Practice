@@ -1,4 +1,4 @@
-"""Reel 6: "Nope. You are still not here."  A conversation in her head, then the life she already has.
+"""Reel 6: "Nope. You’re still not here."  A conversation in her head, then the life she already has.
 Cut-paper, 1080x1920, 30 fps, about 57.5 s. Campaign cast (cast/), Fort Kochi plates (plates/), box wall (boxwall.py).
 
   A  0.0 - 8.0   she walks toward us down the Fort Kochi street; grey cloud of worries over her head
@@ -115,7 +115,7 @@ CARDS = [  # (start, end, text, kind)  kind: dark = her worry, voice = the inner
     (6.1, 8.0, "Everyone is ahead of me.", "dark"),
     (8.2, 10.5, "Alright now, for real, come back.", "voice"),
     (10.5, 12.6, "Maybe I just need more discipline.", "dark"),
-    (12.6, 14.8, "Nope. You are still not here.", "voice"),
+    (12.6, 14.8, "Nope. You’re still not here.", "voice"),
     (14.8, 17.2, "Focus. on. this. bell.", "voice"),
     (17.2, 19.6, "So take a deep breath.", "voice"),
     (19.6, 22.0, "Like you’re not afraid to feel.", "voice"),

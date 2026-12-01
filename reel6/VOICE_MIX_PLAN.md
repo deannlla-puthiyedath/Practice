@@ -53,3 +53,11 @@ Optional: nudge each line to its tile (42.6 / 44.8 / 47.0 / 49.2); a single +34.
 2. Video frames: `frames.mp4` from the last render (ending "I'm home."). Re-render only if a tile changes (`python3 render.py full`, about 6 min).
 3. Write `mix.py`: decode the three m4a files to 48 kHz mono, cut/shift as above, process, normalise, sum to a voice bus, duck the music, export `della_antony_reel6.mp4` (H.264 CRF 22, AAC 192k, +faststart) and a chat copy (`-b:v 1400k`, about 10 MB) to send.
 4. Send Della the chat copy. Then the caption (della-antony-instagram, then della-humanizer). She posts it herself.
+
+## Built (Sonnet): `mix.py`
+- Run `python3 mix.py` (needs `frames.mp4` from `python3 render.py full` and `music.wav` from `python3 music.py`). Output `della_antony_reel6.mp4` (24 MB) and `reel6_chat.mp4` (10.5 MB).
+- Final: -14.1 LUFS, true peak -1.9 dBTP. Voice is 13 to 28 dB over the music on every line.
+- Placement as planned. "Nope." moved to 12.52; "So take a deep breath" 0.4 s earlier. Tile changed to "Nope. You’re still not here."
+- Music is ducked in two bands under speech (body below 1 kHz down 12 dB, consonant range above 1 kHz down 28 dB) and the bell strikes are quiet and moved off the word "bell" (15.1 and 17.6).
+- Clarity check: faster-whisper on the final mix hears 12 of 13 lines word for word. "Nope." comes out as "No" with the music on (it is right with the voice alone), so Della should listen to that one.
+- Denoise kept light (afftdn nr=6): stronger settings turned "buys" into "advice".

@@ -120,7 +120,7 @@ def bell(f0, dur=6.0, g=1.0):
         s += a * np.sin(2 * np.pi * f0 * ratio * t + ratio) * np.exp(-t / dec)
     s[:60] *= np.linspace(0, 1, 60)
     return s / np.abs(s).max() * g
-amb_place(bell(523.0), 15.1, 0.2, 0.32); amb_place(bell(523.0, 5.0), 16.5, 0.2, 0.18); amb_place(bell(523.0, 6.0), 22.4, 0.3, 0.16)
+amb_place(bell(523.0), 15.1, 0.2, 0.22); amb_place(bell(523.0, 5.0), 17.6, 0.2, 0.14); amb_place(bell(523.0, 6.0), 22.4, 0.3, 0.16)
 # sea wind and street voices under everything, up at the stop
 nA = len(amb); tA = np.arange(nA) / SR
 wind = band_noise(nA, 150, 900) * (0.55 + 0.45 * np.sin(2 * np.pi * tA / 6.5) ** 2)
