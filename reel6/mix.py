@@ -112,6 +112,11 @@ def duck_gain(voice, depth_db=9.0, attack=0.025, release=0.40):
     env = np.array([np.sqrt((voice[i:i + 2 * hop] ** 2).mean()) for i in range(0, len(voice) - 2 * hop, hop)])
     db = 20 * np.log10(env + 1e-9)
     active = (db > -42).astype(np.float32)
+    la, ho = int(0.09 / 0.01), int(0.15 / 0.01)                   # dip 90 ms before speech starts, stay down 150 ms after it ends (plucks have sharp attacks)
+    ext = active.copy()
+    for k in range(1, la + 1): ext[:-k] = np.maximum(ext[:-k], active[k:])
+    for k in range(1, ho + 1): ext[k:] = np.maximum(ext[k:], active[:-k])
+    active = ext
     g = np.ones(len(active), np.float32); cur = 1.0
     lo = 10 ** (-depth_db / 20)
     for i, a in enumerate(active):
@@ -124,7 +129,7 @@ def duck_gain(voice, depth_db=9.0, attack=0.025, release=0.40):
 def mix_audio():
     bus, w, n, c = build_voice()
     write(os.path.join(HERE, "voice_bus.wav"), bus)
-    mus = read(os.path.join(HERE, "music.wav"))              # stereo, 57.5 s (the bell, wind and street are in it)
+    mus = read(os.path.join(HERE, "music_final.wav" if os.path.exists(os.path.join(HERE, "music_final.wav")) else "music.wav"))   # stereo, 57.5 s: guitar and cello score, with the bell, wind and street
     mus = np.pad(mus, ((0, 0), (0, max(0, N - mus.shape[1]))))[:, :N]
     I_m, _ = lufs(mus)
     mus = np.stack([ffa(mus[0], "equalizer=f=2800:t=q:w=0.7:g=-8,equalizer=f=1400:t=q:w=0.8:g=-4,equalizer=f=900:t=q:w=1:g=-3", tail=0.0)[:N], ffa(mus[1], "equalizer=f=2800:t=q:w=0.7:g=-8,equalizer=f=1400:t=q:w=0.8:g=-4,equalizer=f=900:t=q:w=1:g=-3", tail=0.0)[:N]])
@@ -133,7 +138,7 @@ def mix_audio():
     # two-band ducking: the body of the violin (below 1 kHz) drops 12 dB under speech, the consonant range (above 1 kHz) drops 28 dB
     lo = np.stack([ffa(m_, "lowpass=f=1000:poles=2", tail=0.0)[:N] for m_ in mus])
     hi = np.stack([ffa(m_, "highpass=f=1000:poles=2", tail=0.0)[:N] for m_ in mus])
-    mus = lo * duck_gain(bus, depth_db=12.0)[None, :] + hi * duck_gain(bus, depth_db=28.0)[None, :]
+    mus = lo * duck_gain(bus, depth_db=14.0)[None, :] + hi * duck_gain(bus, depth_db=28.0)[None, :]
     out = np.stack([bus + mus[0], bus + mus[1]])
     g = 1.0
     for _ in range(4):                                         # reach about -14 LUFS through a real limiter, true peak under -1.5 dBTP
