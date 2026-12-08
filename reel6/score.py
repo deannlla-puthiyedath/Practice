@@ -3,9 +3,8 @@
   14 - 28     option 4, ending A: slow strums on a steel-string guitar over one low cello D; the sixth beat (23.09 s)
               is the arrival, then the music dies into the wind                         (Della's pick)
   28 - 42.2   the box wall, plucked nylon guitar                                        (sample D)
-  42.4 - 51.4 home: rolled nylon-guitar chords, one every 2.25 s
-  51.4 - 54.4 the reveal: a cello swell under a rolled D chord
-  54.5 - 57.5 coda: a long cello D and a soft D chord
+  42.4 - 57.5 home, reveal, coda: the original chords and timing, played with option 4's instruments (steel-string strums
+              over one low cello D); the drone and the last strum die away at the very end
 The bell, wind and street are the reel's own (ambience.wav). Each section is set to the loudness of the old violin score in the same
 place, so the arc of the reel (quiet worry, full box wall, gentle ending) stays the same.
   python3 score.py <TimGM6mb.sf2>
@@ -53,17 +52,20 @@ if __name__ == "__main__":
     s3 = [e for e in D if 28.0 <= e[0] <= 42.0]
     parts.append(stem(s3, {"g": 24}, 28.0, 42.0, violin)[0])
 
-    # 42.4 - 51.4: home
-    s4 = []
+    # 42.4 - 57.5: home, the reveal and the coda: the ORIGINAL chords and timing, played with option 4's instruments
+    # (slow steel-string strums over one low cello D), and at the very end the music dies away, like ending A
+    end_g = []
     for i, (m1, m2, m3) in enumerate(((78, 74, 69), (76, 73, 69), (74, 71, 67), (73, 69, 64))):
-        s4 += roll(42.15 + i * 2.25, [m3 - 12, m2 - 12, m1 - 12], 0.28)   # each chord just before Della's line, as a cue
-    parts.append(stem(s4, {"g": 24}, 42.4, 51.4, violin)[0])
-
-    # 51.4 - 54.4: the reveal (cello swell + a rolled D chord); 54.5 - 57.5: coda
-    s5 = roll(51.4, [50, 57, 62, 66], 0.30, 0.10, 3.5) + [(51.4, 50, 3.3, .40, "lead", "c"), (51.5, 57, 3.3, .30, "lead", "c"), (52.1, 62, 2.6, .28, "lead", "c")]
-    parts.append(stem(s5, {"g": 24, "c": 42}, 51.4, 54.4, violin)[0])
-    s6 = [(54.5, 50, 2.9, .30, "lead", "c")] + roll(54.55, [50, 57, 62], 0.20, 0.12, 3.5)
-    parts.append(stem(s6, {"g": 24, "c": 42}, 54.5, 57.5, violin)[0])
+        end_g += ending.strum(42.4 + i * 2.25, [m3 - 12, m2 - 12, m1 - 12], .30, .11, 3.0)      # original home chords, original times
+    end_g += ending.strum(51.4, [50, 57, 62, 69], .30, .13, 3.5) + [(52.1, 74, 2.6, .26, "lead", "s")]   # the reveal (original 74, 81, 86, an octave down)
+    end_g += ending.strum(54.5, [50, 57, 62, 66, 74], .24, .16, 3.5)                                 # the coda (original 86 and 78, an octave down)
+    eg = instr.reverb(instr.render_sampled(end_g, {"s": 25}, TOTAL + 3.0))[:n]
+    ec = instr.reverb(instr.render_sampled([(42.4, 38, 15.0, .24, "lead", "c")], {"c": 42}, TOTAL + 3.0))[:n]
+    ec = ec * np.interp(tt, [42.0, 42.4, 55.0, 57.5], [0.0, 1.0, 1.0, 0.0])[:, None]                # the drone fades out at the end
+    eg = eg * np.interp(tt, [54.5, 56.0, 57.5], [1.0, 0.8, 0.0])[:, None]                            # and the last strum dies away
+    sec = (eg + ec) * np.where(tt >= 42.0, 1.0, 0.0)[:, None]
+    a, b = int(42.4 * SR), int(51.4 * SR)
+    parts.append(sec * (rms(violin[a:b]) / rms(sec[a:b])))
 
     # the stems only sound inside their own sections: ring-outs are allowed to overlap into the next one
     mix = sum(parts) + amb[:n]
