@@ -1,0 +1,27 @@
+{
+  "title": "My 2026 in 12 lines",
+  "title_lines": ["My 2026", "in 12 lines"],
+  "end_text": "from Thamara",
+  "out": "year_recap_2026_v1.mp4",
+  "fps": 30,
+  "title_dur": 2.0,
+  "end_dur": 3.2,
+  "outfit_fade": 0.6,
+  "girl_scale": 0.8,
+  "girl_feet": [465, 1800],
+  "default_girl": "tee",
+  "screens": [
+    {"month": "January",   "lines": ["I am a farmer.", "I water the plants I have."],              "girl": "tee"},
+    {"month": "February",  "lines": ["It's scary,", "but we need not be scared."],                 "girl": "vest"},
+    {"month": "March",     "lines": ["It looks fine.", "But it just doesn't feel fine."],          "girl": "patch"},
+    {"month": "April",     "lines": ["What do we do when we fall?", "We wake up."],                "girl": "floral"},
+    {"month": "May",       "lines": ["Rest, my child.", "There is no hurry."],                     "girl": "slip"},
+    {"month": "June",      "lines": ["Maybe distractions aren't the worst", "thing in the world."], "girl": "swim"},
+    {"month": "July",      "lines": ["We have to be brave."],                                      "girl": "jacket"},
+    {"month": "August",    "lines": ["You know plenty.", "You just need to wake up to what you know."], "girl": "trapeze_blue"},
+    {"month": "September", "lines": ["We are creators.", "That's what we do."],                    "girl": "organza"},
+    {"month": "October",   "lines": ["We are the same", "but different."],                         "girl": "trapeze_black"},
+    {"month": "November",  "lines": ["All along we set sail", "to find ourselves."],               "girl": "slip"},
+    {"month": "December",  "lines": ["We don't end in sadness.", "I know that much."],            "girl": "vest"}
+  ]
+}
