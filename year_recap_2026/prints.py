@@ -28,6 +28,8 @@ RECIPES = {
     "glyphs":    ("reverie",      (0.00, 0.00, 1.00, 0.55),  70, 5),    # Reverie: white glyphs
     "tiles":     ("sunset2",      (0.00, 0.00, 1.00, 1.00),  76, 7, 1.6),  # Sunset (2): the whole painting, gold sky over blue sea
 }
+# name -> function in motifs.py. These pick an element of a painting and repeat it, instead of tiling a crop of the painting.
+MOTIF_PRINTS = {"sunset_glass": "sunset_glass"}
 _cache = {}
 
 def _tile(name, scale=1.0):
@@ -47,6 +49,9 @@ def _tile(name, scale=1.0):
 
 def get(name, scale=1.0, shift=(0, 0)):
     """-> RGB image, FW*S x FH*S, the print repeated over the whole figure canvas (scale > 1 = bigger motifs)."""
+    if name in MOTIF_PRINTS:                                  # element prints (motifs.py): one cut-out element, repeated
+        import motifs
+        return getattr(motifs, MOTIF_PRINTS[name])(scale, shift)
     t = _tile(name, scale); th, tw = t.shape[:2]
     ny, nx = (FH * S) // th + 2, (FW * S) // tw + 2
     big = np.tile(t, (ny, nx, 1)); ox, oy = int(shift[0] * S) % tw, int(shift[1] * S) % th

@@ -264,13 +264,13 @@ def jun(c):
 def jul(c):
     """JULY. Strapless bustier with a gathered mini skirt (print: Sunset (1), the orange glass)."""
     hem = 880
-    c.fill(sym(flare(488, hem, 54, 142, 1.0, 12), hem_pts(142, hem, 7, 13, "scallop")), P("mosaic", 1.0))
-    fan(c, 500, hem - 4, 54, 142, 1.0, 8, (150, 90, 40), None)
+    c.fill(sym(flare(488, hem, 54, 142, 1.0, 12), hem_pts(142, hem, 7, 13, "scallop")), P("sunset_glass", 1.0))
+    fan(c, 500, hem - 4, 54, 142, 1.0, 6, (96, 140, 192), None, 0.8)
     arms(c)
     bust = _poly([(350, 376), (360, 346), (380, 350), (400, 380), (420, 350), (440, 346), (450, 376), (452, 470), (448, 500), (352, 500), (348, 470)])
-    c.fill(bust, P("mosaic", 0.7))
+    c.fill(bust, P("sunset_glass", 0.7))
     c.line([(350, 376), (360, 346), (380, 350), (400, 380), (420, 350), (440, 346), (450, 376)], CREAM, 3.5)
-    for x in (366, 384, 416, 434): c.line([(x, 372), (x + (400 - x) * 0.08, 494)], OUT, 1.1)
+    for x in (366, 384, 416, 434): c.line([(x, 372), (x + (400 - x) * 0.08, 494)], (70, 110, 170), 0.9)
     c.line([(400, 382), (400, 498)], OUT, 1.4)
     c.line([(348, 496), (452, 496)], OUT, 2.2)
 
